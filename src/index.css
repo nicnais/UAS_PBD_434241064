@@ -1,0 +1,86 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* --- MODERN TOGGLE SWITCH --- */
+
+/* 1. Wadah Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;  /* Lebar switch */
+  height: 28px; /* Tinggi switch */
+}
+
+/* 2. Sembunyikan Checkbox Asli (yang jelek) */
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* 3. Track (Jalur Latar Belakang) */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc; /* Warna saat OFF (Abu-abu) */
+  transition: .4s; /* Durasi animasi */
+  border-radius: 34px; /* Membuat sudut bulat (kapsul) */
+}
+
+/* 4. Thumb (Lingkaran Tombol) */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px; /* Tinggi lingkaran */
+  width: 20px;  /* Lebar lingkaran */
+  left: 4px;    /* Jarak dari kiri */
+  bottom: 4px;  /* Jarak dari bawah */
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%; /* Membuat bulat sempurna */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Bayangan agar terlihat timbul */
+}
+
+/* 5. Warna saat ON (Aktif) */
+input:checked + .slider {
+  background-color: #4CAF50; /* Warna Hijau Cantik */
+  /* Ganti #2196F3 jika ingin warna Biru */
+}
+
+/* 6. Geser Lingkaran saat ON */
+input:checked + .slider:before {
+  transform: translateX(24px); /* Geser ke kanan sejauh 24px */
+}
+
+/* 7. Gaya untuk Teks Label di sebelahnya */
+.switch-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-left: 12px;
+  cursor: pointer; /* Agar teks bisa diklik juga */
+}
+
+/* 8. Wadah Pembungkus agar Switch & Teks sejajar */
+.switch-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  background-color: #f8f9fa; /* Latar belakang tipis agar rapi */
+  padding: 10px 15px;
+  border-radius: 10px;
+  width: fit-content; /* Lebar menyesuaikan isi */
+  border: 1px solid #e9ecef;
+}
